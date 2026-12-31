@@ -9,29 +9,40 @@ spring:
       server:
         webmvc:
           routes:
+            # StripPrefix=1 enlève « /api » avant de transmettre.
+            # RemoveRequestHeader=Origin : le CORS est géré ici seulement (voir CorsConfig).
             - id: auth-service
               uri: ${AUTH_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/api/auth/**
+              filters:
+                - StripPrefix=1
+                - RemoveRequestHeader=Origin
             - id: catalog-service
               uri: ${CATALOG_SERVICE_URL:http://localhost:8082}
               predicates:
-                - Path=/api/catalog/**,/api/taxonomy/**,/api/lessons/**,/api/search/**
+                - Path=/api/catalogue/**
+              filters:
+                - RemoveRequestHeader=Origin
+            - id: catalog-search
+              uri: ${CATALOG_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/catalog/**
+              filters:
+                - StripPrefix=1
+                - RemoveRequestHeader=Origin
             - id: learning-service
               uri: ${LEARNING_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/api/learning/**
+              filters:
+                - RemoveRequestHeader=Origin
             - id: billing-service
               uri: ${BILLING_SERVICE_URL:http://localhost:8084}
               predicates:
                 - Path=/api/billing/**
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allowed-origin-patterns: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
-            allowed-methods: "GET,POST,PUT,PATCH,DELETE,OPTIONS"
-            allowed-headers: "*"
-            allow-credentials: true
+              filters:
+                - RemoveRequestHeader=Origin
 
 eureka:
   client:

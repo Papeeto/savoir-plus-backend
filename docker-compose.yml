@@ -53,6 +53,8 @@ services:
       DB_USER: postgres
       DB_PASSWORD: postgres
       STORAGE_ROOT_DIR: /app/uploads
+      JWT_SECRET: secret-local-dev-a-changer-en-au-moins-32-caracteres
+      BILLING_SERVICE_URL: http://billing-service:8084
     volumes:
       - catalog_uploads:/app/uploads
     ports:

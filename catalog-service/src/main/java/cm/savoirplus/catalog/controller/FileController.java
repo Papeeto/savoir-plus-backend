@@ -10,6 +10,7 @@ import org.springframework.core.io.support.ResourceRegion;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -42,6 +43,7 @@ public class FileController {
         if (!Files.exists(path) || !Files.isReadable(path)) {
             return ResponseEntity.notFound().build();
         }
+
 
         long fileSize = Files.size(path);
         HttpHeaders headers = new HttpHeaders();
@@ -140,6 +142,8 @@ public class FileController {
         } catch (IOException ignored) {
         }
         return MediaType.APPLICATION_OCTET_STREAM;
+
+        
     }
 }
 
