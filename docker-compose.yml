@@ -80,6 +80,7 @@ services:
       DB_USER: postgres
       DB_PASSWORD: postgres
       JWT_SECRET: secret-local-dev-a-changer-en-au-moins-32-caracteres
+      AUTH_SERVICE_URL: http://auth-service:8081
     ports:
       - "8084:8084"
     depends_on:
